@@ -80,14 +80,13 @@ def handle_message(data):
 
     save_message(username, message)
 
-    emit(
-        "new_message",
-        {
-            "username": username,
-            "message": message
-        },
-        broadcast=True
-    )
+    socketio.emit(
+    "new_message",
+    {
+        "username": username,
+        "message": message
+    }
+)
 
 
 if __name__ == "__main__":
