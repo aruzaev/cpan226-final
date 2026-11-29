@@ -1,3 +1,4 @@
+
 import sqlite3
 from datetime import datetime, timezone
 
@@ -12,6 +13,18 @@ def get_connection():
 
 def initialize_database():
     with get_connection() as connection:
+
+        # Users table
+        connection.execute("""
+            CREATE TABLE IF NOT EXISTS users (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                username TEXT NOT NULL UNIQUE,
+                password TEXT NOT NULL,
+                created_at TEXT NOT NULL
+            )
+        """)
+
+        # Existing messages table
         connection.execute("""
             CREATE TABLE IF NOT EXISTS messages (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -20,6 +33,40 @@ def initialize_database():
                 timestamp TEXT NOT NULL
             )
         """)
+
+
+def register_user(username, password_hash):
+    try:
+        with get_connection() as connection:
+            connection.execute(
+                """
+                INSERT INTO users (username, password, created_at)
+                VALUES (?, ?, ?)
+                """,
+                (
+                    username,
+                    password_hash,
+                    datetime.now(timezone.utc).isoformat()
+                )
+            )
+        return True
+
+    except sqlite3.IntegrityError:
+        return False
+
+
+def get_user(username):
+    with get_connection() as connection:
+        user = connection.execute(
+            """
+            SELECT username, password
+            FROM users
+            WHERE username = ?
+            """,
+            (username,)
+        ).fetchone()
+
+    return dict(user) if user else None
 
 
 def save_message(username, message):
