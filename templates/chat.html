@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkUp</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="chat-page">
+
+    <div class="chat-container">
+
+        <header class="chat-header">
+            <div>
+                <h1>Group Chat</h1>
+                <p>Logged in as: <strong>{{ username }}</strong></p>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-button">Logout</a>
+        </header>
+
+        <div id="connection-status" class="connection-status">
+            Connecting...
+        </div>
+
+        <div class="messages-container" id="messages-container">
+            {% for msg in messages %}
+                <div class="message">
+                    <div class="message-info">
+                        <strong>{{ msg.username }}</strong>
+                        <span>{{ msg.timestamp }}</span>
+                    </div>
+                    <p>{{ msg.message }}</p>
+                </div>
+            {% endfor %}
+        </div>
+
+        <form id="message-form" class="message-form">
+            <input
+                type="text"
+                id="message-input"
+                placeholder="Type your message..."
+                maxlength="1000"
+                autocomplete="off"
+                required
+            >
+            <button type="submit">Send</button>
+        </form>
+
+    </div>
+
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
