@@ -1,11 +1,17 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 from flask_socketio import SocketIO, emit
 from database import initialize_database, save_message, get_messages
+from datetime import datetime
 
 app = Flask(__name__)
 app.config["SECRET_KEY"] = "change-this-project-secret-key"
 
 socketio = SocketIO(app, cors_allowed_origins=[])
+
+@app.template_filter("datetime_format")
+def datetime_format(value):
+    dt = datetime.fromisoformat(value)
+    return dt.astimezone().strftime("%b %d, %I:%M %p")
 
 initialize_database()
 

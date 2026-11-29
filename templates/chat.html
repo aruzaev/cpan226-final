@@ -28,7 +28,7 @@
                 <div class="message">
                     <div class="message-info">
                         <strong>{{ msg.username }}</strong>
-                        <span>{{ msg.timestamp }}</span>
+                        <span>{{ msg.timestamp | datetime_format }}</span>
                     </div>
                     <p>{{ msg.message }}</p>
                 </div>

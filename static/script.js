@@ -53,7 +53,12 @@ socket.on("new_message", (data) => {
     usernameElement.textContent = data.username;
 
     const timeElement = document.createElement("span");
-    timeElement.textContent = new Date().toLocaleTimeString();
+    timeElement.textContent = new Date().toLocaleString([], {
+    month: "short",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit"
+});
 
     const textElement = document.createElement("p");
     textElement.textContent = data.message;
